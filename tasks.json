@@ -1,0 +1,47 @@
+{
+  "next_id": 8,
+  "tasks": [
+    {
+      "id": 1,
+      "status": "pending",
+      "text": "Create project shell: main.py with pygame 800x600 window, clock, game state machine (START, PLAYING, GAME_OVER, WIN). Implement START screen with a gameplay-representative background drawn programmatically (alien rows, shields, player cannon silhouette, HUD), title, and key legend (Left/Right or A/D move, Space shoot, Enter start, Esc quit, R restart). Esc quits cleanly.",
+      "created": "2026-11-27T18:31:26+00:00"
+    },
+    {
+      "id": 2,
+      "status": "pending",
+      "text": "Implement player.py: player cannon movement (Left/Right or A/D) within screen bounds, shooting with Space (bullet cooldown/single bullet behavior), bullet lifecycle (update, draw, off-screen removal). Wire into PLAYING state.",
+      "created": "2026-11-27T18:31:26+00:00"
+    },
+    {
+      "id": 3,
+      "status": "pending",
+      "text": "Implement aliens.py: alien grid formation, group horizontal movement, edge detection triggering drop and direction reversal, speed ramp as aliens are destroyed, draw/update. Integrate into PLAYING state.",
+      "created": "2026-11-27T18:31:26+00:00"
+    },
+    {
+      "id": 4,
+      "status": "pending",
+      "text": "Implement collisions, scoring, and HUD: player bullet vs alien destroys alien and awards score; HUD displays score, lives, and state/wave info. Add deterministic collision/helper logic suitable for unit tests.",
+      "created": "2026-11-27T18:31:26+00:00"
+    },
+    {
+      "id": 5,
+      "status": "pending",
+      "text": "Implement shields.py: 3-4 destructible shields made of small block cells between player and aliens; player and alien shots erode/destroy shield cells on collision; draw shields and integrate into gameplay.",
+      "created": "2026-11-27T18:31:26+00:00"
+    },
+    {
+      "id": 6,
+      "status": "pending",
+      "text": "Implement alien fire, lives, win/lose flow: aliens fire timed/random shots downward; alien shot vs player loses life (with brief respawn/pause or invulnerability); game over when lives reach 0 or aliens reach player/shield line; win when all aliens destroyed. Game over/win screen shows score and restart key legend.",
+      "created": "2026-11-27T18:31:26+00:00"
+    },
+    {
+      "id": 7,
+      "status": "pending",
+      "text": "Add sound, polish, tests, and README: implement sound effects (shoot, alien hit, player hit, shield hit, game over/win) using programmatically generated tones via pygame (no external copyrighted assets). Add README.md with run/install/test instructions. Add deterministic unit tests under tests/ for pure logic (bounds/movement, alien formation step/edge behavior, collisions, shield erosion). Confirm python3 main.py runs on Linux/X11 with start screen, key legend, gameplay background, shields, and sound.",
+      "created": "2026-11-27T18:31:26+00:00"
+    }
+  ]
+}

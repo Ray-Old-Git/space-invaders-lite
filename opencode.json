@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/iceman-free",
+  "mcp": {"servers": {"factory": {"type": "local", "command": ["python3", "/home/username/Documents/factory-lite/tools/factory_mcp.py"]}}}
+}
