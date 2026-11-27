@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "syntax",
+      "passed": true,
+      "detail": "py_compile exit=0"
+    },
+    {
+      "name": "smoke",
+      "passed": true,
+      "detail": "no crash in first 15s (process still running when stopped)"
+    },
+    {
+      "name": "unit_tests",
+      "passed": true,
+      "detail": "unittest discover exit=0"
+    }
+  ],
+  "log": "--- syntax ---\n\n\n--- smoke ---\n\n\n--- unit tests ---\npygame 2.6.1 (SDL 2.28.4, Python 3.12.3)\nHello from the pygame community. https://www.pygame.org/contribute.html\n\n..........................................\n----------------------------------------------------------------------\nRan 42 tests in 0.009s\n\nOK\n"
+}

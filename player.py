@@ -49,11 +49,20 @@ class Player:
         self.rect = pygame.Rect(x, y, self.width, self.height)
         self.bullets: list[Bullet] = []
         self.color = (80, 220, 100)
+        self.invulnerable_ms = 0
 
     def reset(self) -> None:
         self.rect.x = self.screen_width // 2 - self.width // 2
         self.rect.y = self.screen_height - PLAYER_Y_OFFSET - self.height
         self.bullets.clear()
+        self.invulnerable_ms = 0
+
+    @property
+    def is_invulnerable(self) -> bool:
+        return self.invulnerable_ms > 0
+
+    def trigger_invulnerability(self, duration_ms: int = 1500) -> None:
+        self.invulnerable_ms = duration_ms
 
     def move(self, direction: int) -> None:
         """Move player horizontally. direction: -1 left, 1 right, 0 none."""
@@ -71,20 +80,27 @@ class Player:
         bullet_y = self.rect.top - BULLET_HEIGHT
         self.bullets.append(Bullet(bullet_x, bullet_y))
 
-    def update(self) -> None:
+    def update(self, dt_ms: int = 0) -> None:
+        if self.invulnerable_ms > 0:
+            self.invulnerable_ms = max(0, self.invulnerable_ms - dt_ms)
         for bullet in self.bullets:
             bullet.update()
         self.bullets = [b for b in self.bullets if b.active]
 
     def draw(self, screen: pygame.Surface) -> None:
-        # Cannon base
-        base_rect = pygame.Rect(self.rect.x, self.rect.y + 14, self.width, 22)
-        pygame.draw.rect(screen, self.color, base_rect, border_radius=4)
-        # Turret
-        turret_rect = pygame.Rect(self.rect.centerx - 16, self.rect.y + 6, 32, 14)
-        pygame.draw.rect(screen, self.color, turret_rect, border_radius=3)
-        # Barrel
-        barrel_rect = pygame.Rect(self.rect.centerx - 4, self.rect.y, 8, 16)
-        pygame.draw.rect(screen, self.color, barrel_rect, border_radius=2)
+        # Blink while invulnerable.
+        visible = True
+        if self.invulnerable_ms > 0:
+            visible = (self.invulnerable_ms // 120) % 2 == 0
+        if visible:
+            # Cannon base
+            base_rect = pygame.Rect(self.rect.x, self.rect.y + 14, self.width, 22)
+            pygame.draw.rect(screen, self.color, base_rect, border_radius=4)
+            # Turret
+            turret_rect = pygame.Rect(self.rect.centerx - 16, self.rect.y + 6, 32, 14)
+            pygame.draw.rect(screen, self.color, turret_rect, border_radius=3)
+            # Barrel
+            barrel_rect = pygame.Rect(self.rect.centerx - 4, self.rect.y, 8, 16)
+            pygame.draw.rect(screen, self.color, barrel_rect, border_radius=2)
         for bullet in self.bullets:
             bullet.draw(screen)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import random
+
 import pygame
 
 
@@ -20,6 +22,31 @@ ALIEN_MOVE_INTERVAL_MS = 450  # base interval between steps
 ALIEN_MIN_MOVE_INTERVAL_MS = 60
 
 ALIEN_COLORS = [(220, 80, 80), (220, 160, 80), (120, 200, 255)]
+
+ALIEN_BULLET_WIDTH = 4
+ALIEN_BULLET_HEIGHT = 12
+ALIEN_BULLET_SPEED = 5
+ALIEN_FIRE_INTERVAL_MS = 700
+ALIEN_FIRE_JITTER_MS = 500
+
+
+class AlienBullet:
+    """A projectile fired downward by an alien."""
+
+    def __init__(self, x: int, y: int) -> None:
+        self.rect = pygame.Rect(x, y, ALIEN_BULLET_WIDTH, ALIEN_BULLET_HEIGHT)
+        self.active = True
+
+    def update(self, screen_height: int) -> None:
+        if not self.active:
+            return
+        self.rect.y += ALIEN_BULLET_SPEED
+        if self.rect.top > screen_height:
+            self.active = False
+
+    def draw(self, screen: pygame.Surface) -> None:
+        if self.active:
+            pygame.draw.rect(screen, (255, 120, 120), self.rect, border_radius=2)
 
 
 class Alien:
@@ -51,19 +78,26 @@ class Alien:
 class AlienFleet:
     """Manages the alien grid, group movement, and speed ramp."""
 
-    def __init__(self, screen_width: int, screen_height: int) -> None:
+    def __init__(self, screen_width: int, screen_height: int, rng: random.Random | None = None) -> None:
         self.screen_width = screen_width
         self.screen_height = screen_height
         self.direction = 1  # 1 = right, -1 = left
         self.move_timer_ms = 0
+        self.fire_timer_ms = 0
+        self.next_fire_ms = ALIEN_FIRE_INTERVAL_MS
+        self.rng = rng if rng is not None else random.Random()
         self.aliens: list[Alien] = []
+        self.bullets: list[AlienBullet] = []
         self._total = ALIEN_ROWS * ALIEN_COLS
         self.reset()
 
     def reset(self) -> None:
         self.direction = 1
         self.move_timer_ms = 0
+        self.fire_timer_ms = 0
+        self.next_fire_ms = ALIEN_FIRE_INTERVAL_MS
         self.aliens = []
+        self.bullets = []
         start_x = 120
         start_y = 90
         for row in range(ALIEN_ROWS):
@@ -79,6 +113,42 @@ class AlienFleet:
     @property
     def alive_count(self) -> int:
         return sum(1 for a in self.aliens if a.alive)
+
+    def pick_shooter(self) -> Alien | None:
+        """Pick a random living alien to fire. Prefers bottom-most in columns."""
+        alive = self.alive_aliens()
+        if not alive:
+            return None
+        # Choose from bottom-most alien in each column for classic feel.
+        bottom_by_col: dict[int, Alien] = {}
+        for alien in alive:
+            prev = bottom_by_col.get(alien.col)
+            if prev is None or alien.row > prev.row:
+                bottom_by_col[alien.col] = alien
+        shooters = list(bottom_by_col.values())
+        return self.rng.choice(shooters)
+
+    def shoot(self) -> AlienBullet | None:
+        shooter = self.pick_shooter()
+        if shooter is None:
+            return None
+        bullet_x = shooter.rect.centerx - ALIEN_BULLET_WIDTH // 2
+        bullet_y = shooter.rect.bottom
+        bullet = AlienBullet(bullet_x, bullet_y)
+        self.bullets.append(bullet)
+        return bullet
+
+    def reached_y(self, y: int) -> bool:
+        """True if any living alien has reached/passed the given y line."""
+        b = self.bounds()
+        if b is None:
+            return False
+        return b[3] >= y
+
+    def update_bullets(self, screen_height: int) -> None:
+        for bullet in self.bullets:
+            bullet.update(screen_height)
+        self.bullets = [b for b in self.bullets if b.active]
 
     def current_speed(self) -> float:
         """Horizontal pixels per step, ramped by destroyed aliens."""
@@ -126,6 +196,7 @@ class AlienFleet:
                 alien.rect.x += dx
 
     def update(self, dt_ms: int) -> None:
+        self.update_bullets(self.screen_height)
         if self.alive_count == 0:
             return
         self.move_timer_ms += dt_ms
@@ -137,7 +208,15 @@ class AlienFleet:
             self.move_step()
             interval = self.current_interval_ms()
             steps += 1
+        self.fire_timer_ms += dt_ms
+        if self.fire_timer_ms >= self.next_fire_ms:
+            self.fire_timer_ms = 0
+            self.shoot()
+            jitter = self.rng.randint(0, ALIEN_FIRE_JITTER_MS)
+            self.next_fire_ms = ALIEN_FIRE_INTERVAL_MS + jitter
 
     def draw(self, screen: pygame.Surface) -> None:
         for alien in self.aliens:
             alien.draw(screen)
+        for bullet in self.bullets:
+            bullet.draw(screen)

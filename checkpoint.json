@@ -1,11 +1,11 @@
 {
-  "id": "cp-20261127-193701-164915",
-  "time": "2026-11-27T19:37:01+00:00",
-  "task": "Implement collisions, scoring, and HUD: player bullet vs alien destroys alien and awards score; HUD shows score/lives/wave/state; added deterministic collision helpers and unit tests",
+  "id": "cp-20261127-195446-0e848b",
+  "time": "2026-11-27T19:54:46+00:00",
+  "task": "Implement shields.py: 3-4 destructible shields made of small block cells between player and aliens; player and alien shots erode/destroy shield cells on collision; draw shields and integrate into gameplay",
   "status": "done",
-  "commit": "79c64ef",
+  "commit": "ace6cb0",
   "backup": null,
-  "diff_stat": "HANDOFF.md                                   |  6 ++\n checkpoint.json                              | 14 ++--\n collisions.py                                | 52 +++++++++++++++\n main.py                                      | 28 +++++++-\n tasks.json                                   |  7 +-\n test_collisions.py                           | 95 ++++++++++++++++++++++++++++\n tests/test_collisions.py                     | 95 ++++++++++++++++++++++++++++\n verify_runs/verify-20261127-193613-041b.json | 21 ++++++\n verify_runs/verify-20261127-193654-7bd8.json | 21 ++++++\n 9 files changed, 327 insertions(+), 12 deletions(-)",
+  "diff_stat": "HANDOFF.md                                   |   6 ++\n checkpoint.json                              |  18 ++---\n main.py                                      |  11 ++-\n shields.py                                   | 104 +++++++++++++++++++++++++++\n tasks.json                                   |   7 +-\n test_shields.py                              |  86 ++++++++++++++++++++++\n tests/test_shields.py                        |  86 ++++++++++++++++++++++\n verify_runs/verify-20261127-195237-8ea3.json |  21 ++++++\n verify_runs/verify-20261127-195322-73ab.json |  21 ++++++\n verify_runs/verify-20261127-195356-49ca.json |  21 ++++++\n verify_runs/verify-20261127-195428-9e5f.json |  21 ++++++\n 11 files changed, 388 insertions(+), 14 deletions(-)",
   "dirty_files": [],
   "verify": {
     "ok": true,
@@ -26,7 +26,7 @@
         "detail": "unittest discover exit=0"
       }
     ],
-    "log": "--- syntax ---\n\n\n--- smoke ---\n\n\n--- unit tests ---\n\n.........\n----------------------------------------------------------------------\nRan 9 tests in 0.000s\n\nOK\n"
+    "log": "--- syntax ---\n\n\n--- smoke ---\n\n\n--- unit tests ---\npygame 2.6.1 (SDL 2.28.4, Python 3.12.3)\nHello from the pygame community. https://www.pygame.org/contribute.html\n\n.................\n----------------------------------------------------------------------\nRan 17 tests in 0.003s\n\nOK\n"
   },
-  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-193654-7bd8.json"
+  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-195428-9e5f.json"
 }

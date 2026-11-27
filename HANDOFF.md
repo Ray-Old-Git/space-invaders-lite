@@ -23,3 +23,9 @@
 - Task: Implement collisions, scoring, and HUD: player bullet vs alien destroys alien and awards score; HUD shows score/lives/wave/state; added deterministic collision helpers and unit tests
 - Status: done
 - Verify: ok=True (3/3 checks passed)
+
+
+## [2026-11-27 19:54] — cp-20261127-195446-0e848b
+- Task: Implement shields.py: 3-4 destructible shields made of small block cells between player and aliens; player and alien shots erode/destroy shield cells on collision; draw shields and integrate into gameplay
+- Status: done
+- Verify: ok=True (3/3 checks passed)

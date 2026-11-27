@@ -103,12 +103,13 @@ class Game:
         if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
             direction += 1
         self.player.move(direction)
-        self.player.update()
+        self.player.update(dt_ms)
         self.alien_fleet.update(dt_ms)
         self.handle_collisions()
+        self.check_game_state()
 
     def handle_collisions(self) -> None:
-        """Resolve player bullet vs alien/shield collisions and award score."""
+        """Resolve bullet collisions: player vs aliens/shields, aliens vs player/shields."""
         from collisions import alien_score_for_row, find_first_collision
 
         for bullet in self.player.bullets:
@@ -126,8 +127,40 @@ class Game:
                 continue
             if self.shields.hit_by_rect(bullet.rect):
                 bullet.active = False
-        # Remove inactive bullets after collision resolution.
         self.player.bullets = [b for b in self.player.bullets if b.active]
+
+        for bullet in self.alien_fleet.bullets:
+            if not bullet.active:
+                continue
+            if self.shields.hit_by_rect(bullet.rect):
+                bullet.active = False
+                continue
+            if (not self.player.is_invulnerable) and bullet.rect.colliderect(self.player.rect):
+                bullet.active = False
+                self.player_hit()
+        self.alien_fleet.bullets = [b for b in self.alien_fleet.bullets if b.active]
+
+    def player_hit(self) -> None:
+        """Handle player being hit by an alien bullet."""
+        self.lives -= 1
+        if self.lives <= 0:
+            self.lives = 0
+            self.state = GAME_OVER
+            return
+        self.player.rect.x = self.player.screen_width // 2 - self.player.width // 2
+        self.player.trigger_invulnerability(1500)
+
+    def check_game_state(self) -> None:
+        """Check win/lose conditions after collisions and movement."""
+        if self.state != PLAYING:
+            return
+        if self.alien_fleet.alive_count == 0:
+            self.state = WIN
+            return
+        # Lose if aliens reach the shield/player line.
+        danger_line = self.shields.shields[0].origin_y if self.shields.shields else 430
+        if self.alien_fleet.reached_y(danger_line):
+            self.state = GAME_OVER
 
     # --- Drawing helpers ---
 

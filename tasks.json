@@ -31,13 +31,14 @@
     },
     {
       "id": 5,
-      "status": "in_progress",
+      "status": "done",
       "text": "Implement shields.py: 3-4 destructible shields made of small block cells between player and aliens; player and alien shots erode/destroy shield cells on collision; draw shields and integrate into gameplay.",
-      "created": "2026-11-27T18:31:26+00:00"
+      "created": "2026-11-27T18:31:26+00:00",
+      "done_at": "2026-11-27T19:54:46+00:00"
     },
     {
       "id": 6,
-      "status": "pending",
+      "status": "in_progress",
       "text": "Implement alien fire, lives, win/lose flow: aliens fire timed/random shots downward; alien shot vs player loses life (with brief respawn/pause or invulnerability); game over when lives reach 0 or aliens reach player/shield line; win when all aliens destroyed. Game over/win screen shows score and restart key legend.",
       "created": "2026-11-27T18:31:26+00:00"
     },
