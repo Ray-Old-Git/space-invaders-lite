@@ -1,6 +1,17 @@
-# Space Invaders Lite
+# Space Invaders Lite — Created by factory-lite as a demo
 
 A small Space Invaders-style arcade game built with Python and Pygame. The game uses only open/free software and programmatically generated assets (shapes and synthesized sound effects) - no proprietary SDKs, paid engines, or copyrighted external media.
+
+## Factory-lite demo evidence
+
+This repository was built as a supervised factory-lite demo. The factory artifacts are kept as evidence of the process:
+
+- `tasks.json` — 7 tasks, all completed.
+- `verify_runs/` — deterministic verify results (syntax, smoke, unit tests) per round.
+- `checkpoint.json` and `HANDOFF.md` — checkpoint/resume state.
+- Git history — one checkpoint commit per factory round.
+
+**Why this matters:** during this run, the artifacts exposed a real factory flow issue — `HANDOFF.md`, `checkpoint.json`, and `tasks.json` could be left uncommitted after a checkpoint because checkpoint wrote its own files after committing and the builder marked tasks done after checkpoint. That evidence led to the fix applied in `factory-lite`/`factory-local`: write checkpoint artifacts before commit/amend, and mark task done before checkpoint so the repo stays clean.
 
 ## Features
 
