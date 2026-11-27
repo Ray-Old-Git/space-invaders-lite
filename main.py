@@ -1,0 +1,243 @@
+"""Space Invaders Lite - project shell.
+
+Task 1: window, clock, game state machine, START screen with representative
+background, title, and key legend.
+"""
+
+from __future__ import annotations
+
+import sys
+
+import pygame
+
+# --- Constants ---
+WIDTH = 800
+HEIGHT = 600
+FPS = 60
+
+# Colors
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+GREEN = (80, 220, 100)
+RED = (220, 70, 70)
+CYAN = (80, 220, 220)
+YELLOW = (240, 220, 80)
+GRAY = (160, 160, 160)
+DARK_GRAY = (40, 40, 50)
+SHIELD_GREEN = (90, 200, 120)
+ALIEN_COLORS = [(220, 80, 80), (220, 160, 80), (120, 200, 255)]
+
+# Game states
+START = "START"
+PLAYING = "PLAYING"
+GAME_OVER = "GAME_OVER"
+WIN = "WIN"
+
+
+class Game:
+    """Main game class holding state, rendering, and the main loop."""
+
+    def __init__(self) -> None:
+        pygame.init()
+        pygame.display.set_caption("Space Invaders Lite")
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.clock = pygame.time.Clock()
+        self.font_large = pygame.font.Font(None, 72)
+        self.font_medium = pygame.font.Font(None, 40)
+        self.font_small = pygame.font.Font(None, 28)
+        self.running = True
+        self.state = START
+        self.score = 0
+        self.lives = 3
+
+    def reset(self) -> None:
+        """Reset runtime state for a new game."""
+        self.score = 0
+        self.lives = 3
+        self.state = START
+
+    def handle_events(self) -> None:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                self.running = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    self.running = False
+                elif event.key == pygame.K_RETURN and self.state == START:
+                    self.state = PLAYING
+                elif event.key == pygame.K_r and self.state in (GAME_OVER, WIN, PLAYING):
+                    self.reset()
+
+    def update(self) -> None:
+        # Task 1 shell: no gameplay simulation yet.
+        # Future tasks will update player/aliens/bullets/collisions here.
+        pass
+
+    # --- Drawing helpers ---
+
+    def draw_starfield(self) -> None:
+        # Deterministic simple starfield for representative background.
+        for i, (x, y, size) in enumerate(_STARFIELD):
+            shade = 180 + (i % 3) * 25
+            color = (shade, shade, shade)
+            pygame.draw.circle(self.screen, color, (x, y), size)
+
+    def draw_hud(self) -> None:
+        score_surf = self.font_small.render(f"Score: {self.score}", True, WHITE)
+        lives_surf = self.font_small.render(f"Lives: {self.lives}", True, GREEN)
+        state_surf = self.font_small.render(f"State: {self.state}", True, GRAY)
+        self.screen.blit(score_surf, (20, 12))
+        self.screen.blit(lives_surf, (WIDTH // 2 - lives_surf.get_width() // 2, 12))
+        self.screen.blit(state_surf, (WIDTH - state_surf.get_width() - 20, 12))
+        pygame.draw.line(self.screen, DARK_GRAY, (0, 40), (WIDTH, 40), 2)
+
+    def draw_representative_aliens(self) -> None:
+        rows = 5
+        cols = 11
+        alien_w = 34
+        alien_h = 24
+        gap_x = 14
+        gap_y = 12
+        start_x = 120
+        start_y = 90
+        for row in range(rows):
+            color = ALIEN_COLORS[row % len(ALIEN_COLORS)]
+            for col in range(cols):
+                x = start_x + col * (alien_w + gap_x)
+                y = start_y + row * (alien_h + gap_y)
+                rect = pygame.Rect(x, y, alien_w, alien_h)
+                pygame.draw.rect(self.screen, color, rect, border_radius=4)
+                # Simple eyes for silhouette/detail
+                eye_y = y + 8
+                pygame.draw.rect(self.screen, BLACK, (x + 8, eye_y, 5, 5))
+                pygame.draw.rect(self.screen, BLACK, (x + alien_w - 13, eye_y, 5, 5))
+
+    def draw_representative_shields(self) -> None:
+        shield_w = 90
+        shield_h = 50
+        shield_y = 430
+        positions = [120, 270, 420, 570]
+        block = 6
+        for sx in positions:
+            for by in range(0, shield_h, block):
+                for bx in range(0, shield_w, block):
+                    # Carve a small notch at bottom center for classic look.
+                    in_notch = by >= shield_h - block * 2 and shield_w // 3 <= bx < 2 * shield_w // 3
+                    if in_notch:
+                        continue
+                    rect = pygame.Rect(sx + bx, shield_y + by, block - 1, block - 1)
+                    pygame.draw.rect(self.screen, SHIELD_GREEN, rect)
+
+    def draw_player_silhouette(self) -> None:
+        base_y = 535
+        center_x = WIDTH // 2
+        # Cannon base
+        pygame.draw.rect(self.screen, GREEN, (center_x - 30, base_y, 60, 16), border_radius=3)
+        # Cannon turret
+        pygame.draw.rect(self.screen, GREEN, (center_x - 18, base_y - 10, 36, 12), border_radius=3)
+        # Cannon barrel
+        pygame.draw.rect(self.screen, GREEN, (center_x - 4, base_y - 24, 8, 16), border_radius=2)
+
+    def draw_gameplay_background(self) -> None:
+        self.draw_starfield()
+        self.draw_hud()
+        self.draw_representative_aliens()
+        self.draw_representative_shields()
+        self.draw_player_silhouette()
+
+    def draw_centered_text(self, text: str, font: pygame.font.Font, color: tuple[int, int, int], y: int) -> None:
+        surf = font.render(text, True, color)
+        rect = surf.get_rect(center=(WIDTH // 2, y))
+        self.screen.blit(surf, rect)
+
+    def draw_start_screen(self) -> None:
+        self.screen.fill(BLACK)
+        self.draw_gameplay_background()
+
+        # Overlay panel for readability
+        panel = pygame.Surface((560, 250), pygame.SRCALPHA)
+        panel.fill((0, 0, 0, 170))
+        self.screen.blit(panel, (WIDTH // 2 - 280, 170))
+
+        self.draw_centered_text("SPACE INVADERS LITE", self.font_large, YELLOW, 220)
+        self.draw_centered_text("Defend Earth from the alien invasion!", self.font_small, WHITE, 265)
+
+        legend = [
+            "Left/Right or A/D: Move",
+            "Space: Shoot",
+            "Enter: Start",
+            "Esc: Quit    R: Restart",
+        ]
+        for i, line in enumerate(legend):
+            self.draw_centered_text(line, self.font_small, CYAN, 315 + i * 28)
+
+    def draw_playing_screen(self) -> None:
+        self.screen.fill(BLACK)
+        self.draw_gameplay_background()
+        self.draw_centered_text("Gameplay coming in next tasks...", self.font_medium, GRAY, 300)
+
+    def draw_game_over_screen(self) -> None:
+        self.screen.fill(BLACK)
+        self.draw_gameplay_background()
+        panel = pygame.Surface((460, 180), pygame.SRCALPHA)
+        panel.fill((0, 0, 0, 180))
+        self.screen.blit(panel, (WIDTH // 2 - 230, 210))
+        self.draw_centered_text("GAME OVER", self.font_large, RED, 260)
+        self.draw_centered_text(f"Score: {self.score}", self.font_medium, WHITE, 315)
+        self.draw_centered_text("Press R to Restart  |  Esc to Quit", self.font_small, CYAN, 355)
+
+    def draw_win_screen(self) -> None:
+        self.screen.fill(BLACK)
+        self.draw_gameplay_background()
+        panel = pygame.Surface((460, 180), pygame.SRCALPHA)
+        panel.fill((0, 0, 0, 180))
+        self.screen.blit(panel, (WIDTH // 2 - 230, 210))
+        self.draw_centered_text("YOU WIN!", self.font_large, GREEN, 260)
+        self.draw_centered_text(f"Score: {self.score}", self.font_medium, WHITE, 315)
+        self.draw_centered_text("Press R to Restart  |  Esc to Quit", self.font_small, CYAN, 355)
+
+    def draw(self) -> None:
+        if self.state == START:
+            self.draw_start_screen()
+        elif self.state == PLAYING:
+            self.draw_playing_screen()
+        elif self.state == GAME_OVER:
+            self.draw_game_over_screen()
+        elif self.state == WIN:
+            self.draw_win_screen()
+        else:
+            self.screen.fill(BLACK)
+            self.draw_centered_text(f"Unknown state: {self.state}", self.font_medium, RED, HEIGHT // 2)
+        pygame.display.flip()
+
+    def run(self) -> None:
+        while self.running:
+            self.handle_events()
+            self.update()
+            self.draw()
+            self.clock.tick(FPS)
+        pygame.quit()
+
+
+# Precompute a deterministic "starfield" so the background is stable.
+_STARFIELD: list[tuple[int, int, int]] = []
+_rng_seed = 1337
+for _ in range(90):
+    _rng_seed = (_rng_seed * 1103515245 + 12345) & 0x7FFFFFFF
+    _x = _rng_seed % WIDTH
+    _rng_seed = (_rng_seed * 1103515245 + 12345) & 0x7FFFFFFF
+    _y = _rng_seed % HEIGHT
+    _rng_seed = (_rng_seed * 1103515245 + 12345) & 0x7FFFFFFF
+    _size = 1 + (_rng_seed % 2)
+    _STARFIELD.append((_x, _y, _size))
+
+
+def main() -> int:
+    """Entry point used by game.py and direct execution."""
+    game = Game()
+    game.run()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
