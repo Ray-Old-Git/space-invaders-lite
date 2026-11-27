@@ -17,3 +17,9 @@
 - Task: Implement alien fleet formation, group movement, edge drop/reversal, speed ramp; integrate into PLAYING
 - Status: done
 - Verify: ok=True (3/3 checks passed)
+
+
+## [2026-11-27 19:37] — cp-20261127-193701-164915
+- Task: Implement collisions, scoring, and HUD: player bullet vs alien destroys alien and awards score; HUD shows score/lives/wave/state; added deterministic collision helpers and unit tests
+- Status: done
+- Verify: ok=True (3/3 checks passed)

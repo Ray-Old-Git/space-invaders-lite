@@ -24,13 +24,14 @@
     },
     {
       "id": 4,
-      "status": "in_progress",
+      "status": "done",
       "text": "Implement collisions, scoring, and HUD: player bullet vs alien destroys alien and awards score; HUD displays score, lives, and state/wave info. Add deterministic collision/helper logic suitable for unit tests.",
-      "created": "2026-11-27T18:31:26+00:00"
+      "created": "2026-11-27T18:31:26+00:00",
+      "done_at": "2026-11-27T19:37:04+00:00"
     },
     {
       "id": 5,
-      "status": "pending",
+      "status": "in_progress",
       "text": "Implement shields.py: 3-4 destructible shields made of small block cells between player and aliens; player and alien shots erode/destroy shield cells on collision; draw shields and integrate into gameplay.",
       "created": "2026-11-27T18:31:26+00:00"
     },

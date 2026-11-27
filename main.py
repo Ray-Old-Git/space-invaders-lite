@@ -13,6 +13,7 @@ import pygame
 
 from aliens import AlienFleet
 from player import Player
+from shields import ShieldManager
 
 # --- Constants ---
 WIDTH = 800
@@ -56,6 +57,7 @@ class Game:
         self.wave = 1
         self.player = Player(WIDTH, HEIGHT)
         self.alien_fleet = AlienFleet(WIDTH, HEIGHT)
+        self.shields = ShieldManager()
 
     def reset(self) -> None:
         """Reset runtime state for a new game."""
@@ -65,6 +67,7 @@ class Game:
         self.state = START
         self.player.reset()
         self.alien_fleet.reset()
+        self.shields.reset()
 
     def start_game(self) -> None:
         """Begin a fresh gameplay session."""
@@ -73,6 +76,7 @@ class Game:
         self.wave = 1
         self.player.reset()
         self.alien_fleet.reset()
+        self.shields.reset()
         self.state = PLAYING
 
     def handle_events(self) -> None:
@@ -104,7 +108,7 @@ class Game:
         self.handle_collisions()
 
     def handle_collisions(self) -> None:
-        """Resolve player bullet vs alien collisions and award score."""
+        """Resolve player bullet vs alien/shield collisions and award score."""
         from collisions import alien_score_for_row, find_first_collision
 
         for bullet in self.player.bullets:
@@ -119,6 +123,9 @@ class Game:
                 hit.alive = False
                 bullet.active = False
                 self.score += alien_score_for_row(hit.row)
+                continue
+            if self.shields.hit_by_rect(bullet.rect):
+                bullet.active = False
         # Remove inactive bullets after collision resolution.
         self.player.bullets = [b for b in self.player.bullets if b.active]
 
@@ -226,7 +233,7 @@ class Game:
         self.draw_starfield()
         self.draw_hud()
         self.alien_fleet.draw(self.screen)
-        self.draw_representative_shields()
+        self.shields.draw(self.screen)
         self.player.draw(self.screen)
 
     def draw_game_over_screen(self) -> None:

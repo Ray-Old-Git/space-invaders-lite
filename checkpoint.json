@@ -1,11 +1,11 @@
 {
-  "id": "cp-20261127-191920-ece019",
-  "time": "2026-11-27T19:19:20+00:00",
-  "task": "Implement alien fleet formation, group movement, edge drop/reversal, speed ramp; integrate into PLAYING",
+  "id": "cp-20261127-193701-164915",
+  "time": "2026-11-27T19:37:01+00:00",
+  "task": "Implement collisions, scoring, and HUD: player bullet vs alien destroys alien and awards score; HUD shows score/lives/wave/state; added deterministic collision helpers and unit tests",
   "status": "done",
-  "commit": "62cdc38",
+  "commit": "79c64ef",
   "backup": null,
-  "diff_stat": "HANDOFF.md                                   |   6 ++\n aliens.py                                    | 143 +++++++++++++++++++++++++++\n checkpoint.json                              |  12 +--\n main.py                                      |  13 ++-\n tasks.json                                   |   7 +-\n verify_runs/verify-20261127-191904-42b3.json |  21 ++++\n 6 files changed, 189 insertions(+), 13 deletions(-)",
+  "diff_stat": "HANDOFF.md                                   |  6 ++\n checkpoint.json                              | 14 ++--\n collisions.py                                | 52 +++++++++++++++\n main.py                                      | 28 +++++++-\n tasks.json                                   |  7 +-\n test_collisions.py                           | 95 ++++++++++++++++++++++++++++\n tests/test_collisions.py                     | 95 ++++++++++++++++++++++++++++\n verify_runs/verify-20261127-193613-041b.json | 21 ++++++\n verify_runs/verify-20261127-193654-7bd8.json | 21 ++++++\n 9 files changed, 327 insertions(+), 12 deletions(-)",
   "dirty_files": [],
   "verify": {
     "ok": true,
@@ -18,15 +18,15 @@
       {
         "name": "smoke",
         "passed": true,
-        "detail": "no crash in first 10s (process still running when stopped)"
+        "detail": "no crash in first 15s (process still running when stopped)"
       },
       {
         "name": "unit_tests",
         "passed": true,
-        "detail": "skipped: no test files"
+        "detail": "unittest discover exit=0"
       }
     ],
-    "log": "--- syntax ---\n\n\n--- smoke ---\n\n"
+    "log": "--- syntax ---\n\n\n--- smoke ---\n\n\n--- unit tests ---\n\n.........\n----------------------------------------------------------------------\nRan 9 tests in 0.000s\n\nOK\n"
   },
-  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-191904-42b3.json"
+  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-193654-7bd8.json"
 }
