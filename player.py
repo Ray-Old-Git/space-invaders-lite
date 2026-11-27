@@ -72,13 +72,17 @@ class Player:
         if self.rect.right > self.screen_width:
             self.rect.right = self.screen_width
 
-    def shoot(self) -> None:
-        """Fire a bullet if no player bullet is currently active (single-bullet behavior)."""
+    def shoot(self) -> bool:
+        """Fire a bullet if no player bullet is currently active.
+
+        Returns True when a bullet was fired.
+        """
         if any(b.active for b in self.bullets):
-            return
+            return False
         bullet_x = self.rect.centerx - BULLET_WIDTH // 2
         bullet_y = self.rect.top - BULLET_HEIGHT
         self.bullets.append(Bullet(bullet_x, bullet_y))
+        return True
 
     def update(self, dt_ms: int = 0) -> None:
         if self.invulnerable_ms > 0:

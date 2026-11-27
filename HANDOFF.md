@@ -29,3 +29,9 @@
 - Task: Implement shields.py: 3-4 destructible shields made of small block cells between player and aliens; player and alien shots erode/destroy shield cells on collision; draw shields and integrate into gameplay
 - Status: done
 - Verify: ok=True (3/3 checks passed)
+
+
+## [2026-11-27 20:14] — cp-20261127-201416-01e204
+- Task: Implement alien fire, lives, win/lose flow: alien shots, player hit/invulnerability, game over on lives 0 or aliens reach shield line, win on all aliens destroyed
+- Status: done
+- Verify: ok=True (3/3 checks passed)

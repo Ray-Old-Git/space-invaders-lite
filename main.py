@@ -14,6 +14,7 @@ import pygame
 from aliens import AlienFleet
 from player import Player
 from shields import ShieldManager
+from sound import SoundManager
 
 # --- Constants ---
 WIDTH = 800
@@ -43,6 +44,10 @@ class Game:
     """Main game class holding state, rendering, and the main loop."""
 
     def __init__(self) -> None:
+        try:
+            pygame.mixer.pre_init(44100, -16, 1, 512)
+        except Exception:
+            pass
         pygame.init()
         pygame.display.set_caption("Space Invaders Lite")
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -58,6 +63,7 @@ class Game:
         self.player = Player(WIDTH, HEIGHT)
         self.alien_fleet = AlienFleet(WIDTH, HEIGHT)
         self.shields = ShieldManager()
+        self.sound = SoundManager()
 
     def reset(self) -> None:
         """Reset runtime state for a new game."""
@@ -91,7 +97,8 @@ class Game:
                 elif event.key == pygame.K_r and self.state in (GAME_OVER, WIN, PLAYING):
                     self.reset()
                 elif event.key == pygame.K_SPACE and self.state == PLAYING:
-                    self.player.shoot()
+                    if self.player.shoot():
+                        self.sound.play("shoot")
 
     def update(self, dt_ms: int) -> None:
         if self.state != PLAYING:
@@ -124,9 +131,11 @@ class Game:
                 hit.alive = False
                 bullet.active = False
                 self.score += alien_score_for_row(hit.row)
+                self.sound.play("alien_hit")
                 continue
             if self.shields.hit_by_rect(bullet.rect):
                 bullet.active = False
+                self.sound.play("shield_hit")
         self.player.bullets = [b for b in self.player.bullets if b.active]
 
         for bullet in self.alien_fleet.bullets:
@@ -134,6 +143,7 @@ class Game:
                 continue
             if self.shields.hit_by_rect(bullet.rect):
                 bullet.active = False
+                self.sound.play("shield_hit")
                 continue
             if (not self.player.is_invulnerable) and bullet.rect.colliderect(self.player.rect):
                 bullet.active = False
@@ -143,9 +153,11 @@ class Game:
     def player_hit(self) -> None:
         """Handle player being hit by an alien bullet."""
         self.lives -= 1
+        self.sound.play("player_hit")
         if self.lives <= 0:
             self.lives = 0
             self.state = GAME_OVER
+            self.sound.play("game_over")
             return
         self.player.rect.x = self.player.screen_width // 2 - self.player.width // 2
         self.player.trigger_invulnerability(1500)
@@ -156,11 +168,13 @@ class Game:
             return
         if self.alien_fleet.alive_count == 0:
             self.state = WIN
+            self.sound.play("win")
             return
         # Lose if aliens reach the shield/player line.
         danger_line = self.shields.shields[0].origin_y if self.shields.shields else 430
         if self.alien_fleet.reached_y(danger_line):
             self.state = GAME_OVER
+            self.sound.play("game_over")
 
     # --- Drawing helpers ---
 

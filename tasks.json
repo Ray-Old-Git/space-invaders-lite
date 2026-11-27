@@ -38,13 +38,14 @@
     },
     {
       "id": 6,
-      "status": "in_progress",
+      "status": "done",
       "text": "Implement alien fire, lives, win/lose flow: aliens fire timed/random shots downward; alien shot vs player loses life (with brief respawn/pause or invulnerability); game over when lives reach 0 or aliens reach player/shield line; win when all aliens destroyed. Game over/win screen shows score and restart key legend.",
-      "created": "2026-11-27T18:31:26+00:00"
+      "created": "2026-11-27T18:31:26+00:00",
+      "done_at": "2026-11-27T20:14:19+00:00"
     },
     {
       "id": 7,
-      "status": "pending",
+      "status": "in_progress",
       "text": "Add sound, polish, tests, and README: implement sound effects (shoot, alien hit, player hit, shield hit, game over/win) using programmatically generated tones via pygame (no external copyrighted assets). Add README.md with run/install/test instructions. Add deterministic unit tests under tests/ for pure logic (bounds/movement, alien formation step/edge behavior, collisions, shield erosion). Confirm python3 main.py runs on Linux/X11 with start screen, key legend, gameplay background, shields, and sound.",
       "created": "2026-11-27T18:31:26+00:00"
     }
