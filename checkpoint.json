@@ -1,11 +1,11 @@
 {
-  "id": "cp-20261127-183715-8f3781",
-  "time": "2026-11-27T18:37:15+00:00",
-  "task": "Create project shell: main.py/game.py with pygame 800x600 window, clock, START/PLAYING/GAME_OVER/WIN state machine, START screen with programmatic gameplay background, title, and key legend",
+  "id": "cp-20261127-184104-59e530",
+  "time": "2026-11-27T18:41:04+00:00",
+  "task": "Implement player.py: player cannon movement (Left/Right/A/D), Space shooting with single active bullet, bullet lifecycle; wire into PLAYING state",
   "status": "done",
-  "commit": "b3607f7",
+  "commit": "b9308c4",
   "backup": null,
-  "diff_stat": "game.py                                      |   7 +\n main.py                                      | 243 +++++++++++++++++++++++++++\n tasks.json                                   |   2 +-\n verify_runs/verify-20261127-183706-f44a.json |  21 +++\n 4 files changed, 272 insertions(+), 1 deletion(-)",
+  "diff_stat": "HANDOFF.md                                   |  7 +++\n checkpoint.json                              | 32 ++++++++++\n main.py                                      | 36 +++++++++--\n player.py                                    | 90 ++++++++++++++++++++++++++++\n tasks.json                                   |  7 ++-\n verify_runs/verify-20261127-184054-afab.json | 21 +++++++\n 6 files changed, 184 insertions(+), 9 deletions(-)",
   "dirty_files": [],
   "verify": {
     "ok": true,
@@ -28,5 +28,5 @@
     ],
     "log": "--- syntax ---\n\n\n--- smoke ---\n\n"
   },
-  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-183706-f44a.json"
+  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-184054-afab.json"
 }

@@ -10,13 +10,14 @@
     },
     {
       "id": 2,
-      "status": "in_progress",
+      "status": "done",
       "text": "Implement player.py: player cannon movement (Left/Right or A/D) within screen bounds, shooting with Space (bullet cooldown/single bullet behavior), bullet lifecycle (update, draw, off-screen removal). Wire into PLAYING state.",
-      "created": "2026-11-27T18:31:26+00:00"
+      "created": "2026-11-27T18:31:26+00:00",
+      "done_at": "2026-11-27T18:41:08+00:00"
     },
     {
       "id": 3,
-      "status": "pending",
+      "status": "in_progress",
       "text": "Implement aliens.py: alien grid formation, group horizontal movement, edge detection triggering drop and direction reversal, speed ramp as aliens are destroyed, draw/update. Integrate into PLAYING state.",
       "created": "2026-11-27T18:31:26+00:00"
     },

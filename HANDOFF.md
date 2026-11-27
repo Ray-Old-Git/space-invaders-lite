@@ -5,3 +5,9 @@
 - Task: Create project shell: main.py/game.py with pygame 800x600 window, clock, START/PLAYING/GAME_OVER/WIN state machine, START screen with programmatic gameplay background, title, and key legend
 - Status: done
 - Verify: ok=True (3/3 checks passed)
+
+
+## [2026-11-27 18:41] — cp-20261127-184104-59e530
+- Task: Implement player.py: player cannon movement (Left/Right/A/D), Space shooting with single active bullet, bullet lifecycle; wire into PLAYING state
+- Status: done
+- Verify: ok=True (3/3 checks passed)

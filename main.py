@@ -11,6 +11,7 @@ import sys
 
 import pygame
 
+from aliens import AlienFleet
 from player import Player
 
 # --- Constants ---
@@ -53,6 +54,7 @@ class Game:
         self.score = 0
         self.lives = 3
         self.player = Player(WIDTH, HEIGHT)
+        self.alien_fleet = AlienFleet(WIDTH, HEIGHT)
 
     def reset(self) -> None:
         """Reset runtime state for a new game."""
@@ -60,12 +62,14 @@ class Game:
         self.lives = 3
         self.state = START
         self.player.reset()
+        self.alien_fleet.reset()
 
     def start_game(self) -> None:
         """Begin a fresh gameplay session."""
         self.score = 0
         self.lives = 3
         self.player.reset()
+        self.alien_fleet.reset()
         self.state = PLAYING
 
     def handle_events(self) -> None:
@@ -82,7 +86,7 @@ class Game:
                 elif event.key == pygame.K_SPACE and self.state == PLAYING:
                     self.player.shoot()
 
-    def update(self) -> None:
+    def update(self, dt_ms: int) -> None:
         if self.state != PLAYING:
             return
         keys = pygame.key.get_pressed()
@@ -93,6 +97,7 @@ class Game:
             direction += 1
         self.player.move(direction)
         self.player.update()
+        self.alien_fleet.update(dt_ms)
 
     # --- Drawing helpers ---
 
@@ -196,7 +201,7 @@ class Game:
         self.screen.fill(BLACK)
         self.draw_starfield()
         self.draw_hud()
-        self.draw_representative_aliens()
+        self.alien_fleet.draw(self.screen)
         self.draw_representative_shields()
         self.player.draw(self.screen)
 
@@ -236,10 +241,10 @@ class Game:
 
     def run(self) -> None:
         while self.running:
+            dt_ms = self.clock.tick(FPS)
             self.handle_events()
-            self.update()
+            self.update(dt_ms)
             self.draw()
-            self.clock.tick(FPS)
         pygame.quit()
 
 
