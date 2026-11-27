@@ -35,3 +35,9 @@
 - Task: Implement alien fire, lives, win/lose flow: alien shots, player hit/invulnerability, game over on lives 0 or aliens reach shield line, win on all aliens destroyed
 - Status: done
 - Verify: ok=True (3/3 checks passed)
+
+
+## [2026-11-27 20:32] — cp-20261127-203209-beab61
+- Task: Add programmatic sound effects, polish, README, and deterministic unit tests for movement/formation/collisions/shields
+- Status: done
+- Verify: ok=True (3/3 checks passed)

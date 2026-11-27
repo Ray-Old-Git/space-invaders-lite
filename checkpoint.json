@@ -1,11 +1,11 @@
 {
-  "id": "cp-20261127-201416-01e204",
-  "time": "2026-11-27T20:14:16+00:00",
-  "task": "Implement alien fire, lives, win/lose flow: alien shots, player hit/invulnerability, game over on lives 0 or aliens reach shield line, win on all aliens destroyed",
+  "id": "cp-20261127-203209-beab61",
+  "time": "2026-11-27T20:32:09+00:00",
+  "task": "Add programmatic sound effects, polish, README, and deterministic unit tests for movement/formation/collisions/shields",
   "status": "done",
-  "commit": "3c7a56d",
+  "commit": "e2714eb",
   "backup": null,
-  "diff_stat": "HANDOFF.md                                   |  6 +++\n aliens.py                                    | 81 +++++++++++++++++++++++++++-\n checkpoint.json                              | 14 ++---\n main.py                                      | 39 ++++++++++++--\n player.py                                    | 36 +++++++++----\n tasks.json                                   |  7 +--\n tests/__init__.py                            |  0\n tests/test_aliens.py                         | 79 +++++++++++++++++++++++++++\n verify_runs/verify-20261127-201322-795e.json | 21 ++++++++\n verify_runs/verify-20261127-201411-362e.json | 21 ++++++++\n 10 files changed, 280 insertions(+), 24 deletions(-)",
+  "diff_stat": "HANDOFF.md                                   |   6 ++\n README.md                                    |  79 ++++++++++++++++-\n checkpoint.json                              |  14 +--\n main.py                                      |  16 +++-\n player.py                                    |  10 ++-\n sound.py                                     | 101 ++++++++++++++++++++++\n tasks.json                                   |   7 +-\n tests/test_movement.py                       | 125 +++++++++++++++++++++++++++\n verify_runs/verify-20261127-203201-08db.json |  21 +++++\n 9 files changed, 364 insertions(+), 15 deletions(-)",
   "dirty_files": [],
   "verify": {
     "ok": true,
@@ -26,7 +26,7 @@
         "detail": "unittest discover exit=0"
       }
     ],
-    "log": "--- syntax ---\n\n\n--- smoke ---\n\n\n--- unit tests ---\npygame 2.6.1 (SDL 2.28.4, Python 3.12.3)\nHello from the pygame community. https://www.pygame.org/contribute.html\n\n..........................................\n----------------------------------------------------------------------\nRan 42 tests in 0.009s\n\nOK\n"
+    "log": "--- syntax ---\n\n\n--- smoke ---\n\n\n--- unit tests ---\npygame 2.6.1 (SDL 2.28.4, Python 3.12.3)\nHello from the pygame community. https://www.pygame.org/contribute.html\n\n.......................................................\n----------------------------------------------------------------------\nRan 55 tests in 0.009s\n\nOK\n"
   },
-  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-201411-362e.json"
+  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-203201-08db.json"
 }
