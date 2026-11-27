@@ -53,6 +53,7 @@ class Game:
         self.state = START
         self.score = 0
         self.lives = 3
+        self.wave = 1
         self.player = Player(WIDTH, HEIGHT)
         self.alien_fleet = AlienFleet(WIDTH, HEIGHT)
 
@@ -60,6 +61,7 @@ class Game:
         """Reset runtime state for a new game."""
         self.score = 0
         self.lives = 3
+        self.wave = 1
         self.state = START
         self.player.reset()
         self.alien_fleet.reset()
@@ -68,6 +70,7 @@ class Game:
         """Begin a fresh gameplay session."""
         self.score = 0
         self.lives = 3
+        self.wave = 1
         self.player.reset()
         self.alien_fleet.reset()
         self.state = PLAYING
@@ -98,6 +101,26 @@ class Game:
         self.player.move(direction)
         self.player.update()
         self.alien_fleet.update(dt_ms)
+        self.handle_collisions()
+
+    def handle_collisions(self) -> None:
+        """Resolve player bullet vs alien collisions and award score."""
+        from collisions import alien_score_for_row, find_first_collision
+
+        for bullet in self.player.bullets:
+            if not bullet.active:
+                continue
+            hit = find_first_collision(
+                bullet.rect,
+                self.alien_fleet.aliens,
+                is_alive=lambda a: a.alive,
+            )
+            if hit is not None:
+                hit.alive = False
+                bullet.active = False
+                self.score += alien_score_for_row(hit.row)
+        # Remove inactive bullets after collision resolution.
+        self.player.bullets = [b for b in self.player.bullets if b.active]
 
     # --- Drawing helpers ---
 
@@ -111,10 +134,11 @@ class Game:
     def draw_hud(self) -> None:
         score_surf = self.font_small.render(f"Score: {self.score}", True, WHITE)
         lives_surf = self.font_small.render(f"Lives: {self.lives}", True, GREEN)
-        state_surf = self.font_small.render(f"State: {self.state}", True, GRAY)
+        status_text = f"Wave: {self.wave}  State: {self.state}"
+        status_surf = self.font_small.render(status_text, True, GRAY)
         self.screen.blit(score_surf, (20, 12))
         self.screen.blit(lives_surf, (WIDTH // 2 - lives_surf.get_width() // 2, 12))
-        self.screen.blit(state_surf, (WIDTH - state_surf.get_width() - 20, 12))
+        self.screen.blit(status_surf, (WIDTH - status_surf.get_width() - 20, 12))
         pygame.draw.line(self.screen, DARK_GRAY, (0, 40), (WIDTH, 40), 2)
 
     def draw_representative_aliens(self) -> None:

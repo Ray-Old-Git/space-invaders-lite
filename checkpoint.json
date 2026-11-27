@@ -1,11 +1,11 @@
 {
-  "id": "cp-20261127-184104-59e530",
-  "time": "2026-11-27T18:41:04+00:00",
-  "task": "Implement player.py: player cannon movement (Left/Right/A/D), Space shooting with single active bullet, bullet lifecycle; wire into PLAYING state",
+  "id": "cp-20261127-191920-ece019",
+  "time": "2026-11-27T19:19:20+00:00",
+  "task": "Implement alien fleet formation, group movement, edge drop/reversal, speed ramp; integrate into PLAYING",
   "status": "done",
-  "commit": "b9308c4",
+  "commit": "62cdc38",
   "backup": null,
-  "diff_stat": "HANDOFF.md                                   |  7 +++\n checkpoint.json                              | 32 ++++++++++\n main.py                                      | 36 +++++++++--\n player.py                                    | 90 ++++++++++++++++++++++++++++\n tasks.json                                   |  7 ++-\n verify_runs/verify-20261127-184054-afab.json | 21 +++++++\n 6 files changed, 184 insertions(+), 9 deletions(-)",
+  "diff_stat": "HANDOFF.md                                   |   6 ++\n aliens.py                                    | 143 +++++++++++++++++++++++++++\n checkpoint.json                              |  12 +--\n main.py                                      |  13 ++-\n tasks.json                                   |   7 +-\n verify_runs/verify-20261127-191904-42b3.json |  21 ++++\n 6 files changed, 189 insertions(+), 13 deletions(-)",
   "dirty_files": [],
   "verify": {
     "ok": true,
@@ -18,7 +18,7 @@
       {
         "name": "smoke",
         "passed": true,
-        "detail": "no crash in first 15s (process still running when stopped)"
+        "detail": "no crash in first 10s (process still running when stopped)"
       },
       {
         "name": "unit_tests",
@@ -28,5 +28,5 @@
     ],
     "log": "--- syntax ---\n\n\n--- smoke ---\n\n"
   },
-  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-184054-afab.json"
+  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-191904-42b3.json"
 }

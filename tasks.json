@@ -17,13 +17,14 @@
     },
     {
       "id": 3,
-      "status": "in_progress",
+      "status": "done",
       "text": "Implement aliens.py: alien grid formation, group horizontal movement, edge detection triggering drop and direction reversal, speed ramp as aliens are destroyed, draw/update. Integrate into PLAYING state.",
-      "created": "2026-11-27T18:31:26+00:00"
+      "created": "2026-11-27T18:31:26+00:00",
+      "done_at": "2026-11-27T19:19:20+00:00"
     },
     {
       "id": 4,
-      "status": "pending",
+      "status": "in_progress",
       "text": "Implement collisions, scoring, and HUD: player bullet vs alien destroys alien and awards score; HUD displays score, lives, and state/wave info. Add deterministic collision/helper logic suitable for unit tests.",
       "created": "2026-11-27T18:31:26+00:00"
     },

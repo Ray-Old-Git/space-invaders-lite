@@ -11,3 +11,9 @@
 - Task: Implement player.py: player cannon movement (Left/Right/A/D), Space shooting with single active bullet, bullet lifecycle; wire into PLAYING state
 - Status: done
 - Verify: ok=True (3/3 checks passed)
+
+
+## [2026-11-27 19:19] — cp-20261127-191920-ece019
+- Task: Implement alien fleet formation, group movement, edge drop/reversal, speed ramp; integrate into PLAYING
+- Status: done
+- Verify: ok=True (3/3 checks passed)
