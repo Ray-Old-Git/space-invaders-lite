@@ -2,6 +2,7 @@
 
 Task 1: window, clock, game state machine, START screen with representative
 background, title, and key legend.
+Task 2: player movement and shooting.
 """
 
 from __future__ import annotations
@@ -9,6 +10,8 @@ from __future__ import annotations
 import sys
 
 import pygame
+
+from player import Player
 
 # --- Constants ---
 WIDTH = 800
@@ -49,12 +52,21 @@ class Game:
         self.state = START
         self.score = 0
         self.lives = 3
+        self.player = Player(WIDTH, HEIGHT)
 
     def reset(self) -> None:
         """Reset runtime state for a new game."""
         self.score = 0
         self.lives = 3
         self.state = START
+        self.player.reset()
+
+    def start_game(self) -> None:
+        """Begin a fresh gameplay session."""
+        self.score = 0
+        self.lives = 3
+        self.player.reset()
+        self.state = PLAYING
 
     def handle_events(self) -> None:
         for event in pygame.event.get():
@@ -64,14 +76,23 @@ class Game:
                 if event.key == pygame.K_ESCAPE:
                     self.running = False
                 elif event.key == pygame.K_RETURN and self.state == START:
-                    self.state = PLAYING
+                    self.start_game()
                 elif event.key == pygame.K_r and self.state in (GAME_OVER, WIN, PLAYING):
                     self.reset()
+                elif event.key == pygame.K_SPACE and self.state == PLAYING:
+                    self.player.shoot()
 
     def update(self) -> None:
-        # Task 1 shell: no gameplay simulation yet.
-        # Future tasks will update player/aliens/bullets/collisions here.
-        pass
+        if self.state != PLAYING:
+            return
+        keys = pygame.key.get_pressed()
+        direction = 0
+        if keys[pygame.K_LEFT] or keys[pygame.K_a]:
+            direction -= 1
+        if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
+            direction += 1
+        self.player.move(direction)
+        self.player.update()
 
     # --- Drawing helpers ---
 
@@ -173,8 +194,11 @@ class Game:
 
     def draw_playing_screen(self) -> None:
         self.screen.fill(BLACK)
-        self.draw_gameplay_background()
-        self.draw_centered_text("Gameplay coming in next tasks...", self.font_medium, GRAY, 300)
+        self.draw_starfield()
+        self.draw_hud()
+        self.draw_representative_aliens()
+        self.draw_representative_shields()
+        self.player.draw(self.screen)
 
     def draw_game_over_screen(self) -> None:
         self.screen.fill(BLACK)

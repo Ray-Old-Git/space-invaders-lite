@@ -3,13 +3,14 @@
   "tasks": [
     {
       "id": 1,
-      "status": "in_progress",
+      "status": "done",
       "text": "Create project shell: main.py with pygame 800x600 window, clock, game state machine (START, PLAYING, GAME_OVER, WIN). Implement START screen with a gameplay-representative background drawn programmatically (alien rows, shields, player cannon silhouette, HUD), title, and key legend (Left/Right or A/D move, Space shoot, Enter start, Esc quit, R restart). Esc quits cleanly.",
-      "created": "2026-11-27T18:31:26+00:00"
+      "created": "2026-11-27T18:31:26+00:00",
+      "done_at": "2026-11-27T18:37:17+00:00"
     },
     {
       "id": 2,
-      "status": "pending",
+      "status": "in_progress",
       "text": "Implement player.py: player cannon movement (Left/Right or A/D) within screen bounds, shooting with Space (bullet cooldown/single bullet behavior), bullet lifecycle (update, draw, off-screen removal). Wire into PLAYING state.",
       "created": "2026-11-27T18:31:26+00:00"
     },

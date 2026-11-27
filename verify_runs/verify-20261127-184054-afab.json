@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "syntax",
+      "passed": true,
+      "detail": "py_compile exit=0"
+    },
+    {
+      "name": "smoke",
+      "passed": true,
+      "detail": "no crash in first 15s (process still running when stopped)"
+    },
+    {
+      "name": "unit_tests",
+      "passed": true,
+      "detail": "skipped: no test files"
+    }
+  ],
+  "log": "--- syntax ---\n\n\n--- smoke ---\n\n"
+}

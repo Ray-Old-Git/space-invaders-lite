@@ -1,0 +1,32 @@
+{
+  "id": "cp-20261127-183715-8f3781",
+  "time": "2026-11-27T18:37:15+00:00",
+  "task": "Create project shell: main.py/game.py with pygame 800x600 window, clock, START/PLAYING/GAME_OVER/WIN state machine, START screen with programmatic gameplay background, title, and key legend",
+  "status": "done",
+  "commit": "b3607f7",
+  "backup": null,
+  "diff_stat": "game.py                                      |   7 +\n main.py                                      | 243 +++++++++++++++++++++++++++\n tasks.json                                   |   2 +-\n verify_runs/verify-20261127-183706-f44a.json |  21 +++\n 4 files changed, 272 insertions(+), 1 deletion(-)",
+  "dirty_files": [],
+  "verify": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "syntax",
+        "passed": true,
+        "detail": "py_compile exit=0"
+      },
+      {
+        "name": "smoke",
+        "passed": true,
+        "detail": "no crash in first 15s (process still running when stopped)"
+      },
+      {
+        "name": "unit_tests",
+        "passed": true,
+        "detail": "skipped: no test files"
+      }
+    ],
+    "log": "--- syntax ---\n\n\n--- smoke ---\n\n"
+  },
+  "verify_run": "/home/username/Documents/space-invaders-lite/verify_runs/verify-20261127-183706-f44a.json"
+}
